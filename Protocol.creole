@@ -13,7 +13,7 @@ struct {
 } TextSecure_Key;
 }}}
 
-* "version" is a 8 bit value that represents both the currently speaking as well as maximum supported version of the protocol a client supports.  The top 4 bits represent the version of the current message to follow, and the bottom 4 bits reprsent the maximum supported protocol version the sending client speaks.
+* "version" is a 8 bit value that represents both the currently speaking as well as maximum supported version of the protocol a client supports.  The top 4 bits represent the version of the current message to follow, and the bottom 4 bits represent the maximum supported protocol version the sending client speaks.
 * "key_id" is the key ID number.
 * "key" is an ECC key from the P-256 curve, encoded down to 33 bytes using point compression.
 
