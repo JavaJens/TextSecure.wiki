@@ -86,7 +86,7 @@ Each client determines whether it is the "low" client or the "high" client by co
 
 The two AES keys are computed by taking bytes from SHA256(S0 + 0x00) and SHA256(S0 + 0x01). The "low" client uses the former as their send key, where as the "high" client uses the latter as their send key. The receive keys are set vice-versa.
 
-Mac key M1 = SHA1(C1), M2 = SHA1(C2).
+Mac key H1 = SHA1(C1), H2 = SHA1(C2).
 
 ## Starting And Verifying A Session
 
