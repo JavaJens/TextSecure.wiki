@@ -98,7 +98,7 @@ A session rolls forward just like an OTR session, where only two keys for the se
 
 Should clients choose to have "non-ephemeral" conversations, which is to say that the messages they send and receive are stored to disk, they need to be re-encrypted since the original keys used to encrypt them may vanish as the protocol rolls forward.
 
-Clients generate a 128bit AES key and 160bit MAC key at install time, which are encrypted to disk using PBKDF2.
+Clients generate a 128bit AES key and 160bit MAC key at install time, which are hashed and written to disk using PBKDF2.
 
 Locally encrypted messages are then encrypted using AES-CBC$ with HMAC-SHA1 in the encrypt-then-authenticate paradigm. So the format is:
 
