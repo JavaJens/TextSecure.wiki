@@ -87,7 +87,7 @@ Each client determines whether it is the "low" client or the "high" client by co
 The two AES keys are computed by taking bytes from SHA256(S0 + 0x00) and SHA256(S0 + 0x01). The "low" client uses the former as their send key, where as the "high" client uses the latter as their send key. The receive keys are set vice-versa.
 
 Mac key H1 = SHA1(C1), H2 = SHA1(C2).
-
+![TextSecure session key derivation](https://docs.google.com/drawings/d/1gharW6XRxNY8fgObDR3YyRg3thhrBXGG3P0eJtNVQvo/pub?w=920&h=209)
 ## Starting And Verifying A Session
 
 Either client can begin a sesison by sending a key exchange message. When keys have been exchanged in both directions, a SHA1 fingerprint of each entire key exchange message is displayed which users can verify over the phone.
