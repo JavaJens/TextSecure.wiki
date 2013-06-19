@@ -90,7 +90,7 @@ Mac key H1 = SHA1(C1), H2 = SHA1(C2).
 ![TextSecure session key derivation](https://docs.google.com/drawings/d/1gharW6XRxNY8fgObDR3YyRg3thhrBXGG3P0eJtNVQvo/pub?w=920&h=209)
 ## Starting And Verifying A Session
 
-Either client can begin a sesison by sending a key exchange message. When keys have been exchanged in both directions, a SHA1 fingerprint of each entire key exchange message is displayed which users can verify over the phone.
+Either client can begin a session by sending a key exchange message. When keys have been exchanged in both directions, a SHA1 fingerprint of each entire key exchange message is displayed which users can verify over the phone.
 
 A session rolls forward just like an OTR session, where only two keys for the sender and recipient are maintained at any time. Keys previous to that are forgotten.
 
