@@ -23,3 +23,11 @@ Your encrypted messages can be backed up or transferred to a new device by expor
 ## Lost Passwords
 
 A lost password cannot be recovered. To continue using TextSecure when a password has been lost the app must be uninstalled and reinstalled, and all messages will be lost.
+
+## Quick Delete Of All Messages
+
+All messages can be delete when starting at the conversation list using four steps:
+1) Press and hold on any message/conversation
+2) In the bottom right, press the "Select All" icon
+3) In the bottom left, press the "Delete" icon
+4) Press the "Delete" button on the warning dialog box
