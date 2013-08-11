@@ -26,7 +26,7 @@ A lost password cannot be recovered. To continue using TextSecure when a passwor
 
 ## Quickly Delete All Messages
 
-All messages can be delete when starting at the conversation list using four steps:
+All messages can be deleted when starting at the conversation list using four steps:
 1) Press and hold on any message/conversation
 2) In the bottom right, press the "Select All" icon
 3) In the bottom left, press the "Delete" icon
