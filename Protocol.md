@@ -1,4 +1,4 @@
-The TextSecure encrypted messaging protocol is derivative of "OTR Messaging."  The major difference being the use of ECC keys instead of standard DSA, as well as the compression of some data structure formats.
+The TextSecure encrypted messaging protocol is derivative of [OTR Messaging](http://en.wikipedia.org/wiki/Off-the-Record_Messaging).  The major difference being the use of ECC keys instead of standard [DSA](http://en.wikipedia.org/wiki/Digital_Signature_Algorithm) as well as the compression of some data structure formats.
 
 ## Common Structures
 
