@@ -17,7 +17,7 @@ struct {
 * "key_id" is the key ID number.
 * "key" is an ECC key from the P-256 curve, encoded down to 33 bytes using point compression.
 
-## Key Exchange Messsage Format
+## Key Exchange Message Format
 
 ```
 struct {
