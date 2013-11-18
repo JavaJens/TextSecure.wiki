@@ -1,4 +1,4 @@
-# The Gradle World
+## The Gradle World
 
 We are now using gradle for our builds, so this should now be as simple as importing the build.gradle project into a recent Android Studio release.
 
