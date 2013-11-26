@@ -1,18 +1,44 @@
 The TextSecure encrypted messaging protocol is an end-to-end encrypted messaging protocol with deniability guarantees and message-level forward secrecy, similar to [OTR Messaging](http://en.wikipedia.org/wiki/Off-the-Record_Messaging).  Version 2 of the TextSecure messaging protocol uses the [axolotl ratchet](https://github.com/trevp/axolotl/wiki) and protobuf records.  This is a departure from Version 1 of the TextSecure messaging protocol, which used the OTR ratchet and custom binary structures.
 
-The TextSecure encrypted messaging protocol is derivative of [OTR Messaging](http://en.wikipedia.org/wiki/Off-the-Record_Messaging).  The major difference being the use of ECC keys instead of standard [DSA](http://en.wikipedia.org/wiki/Digital_Signature_Algorithm) as well as the compression of some data structure formats.
+# Message Formats
 
-## Common Structures
+## PreKeyWhisperMessage
 
 ```
-struct {
-  opaque version[1];
-} TextSecure_Version;
+# ProtocolBuffer
+message PreKeyWhisperMessage {
+  optional uint32 preKeyId    = 1;
+  optional bytes  baseKey     = 2;
+  optional bytes  identityKey = 3;
+  optional bytes  message     = 4; // WhisperMessage
+}
 
 struct {
-  opaque key_id[3];
-  opaque key[33];
-} TextSecure_Key;
+  opaque version[1];
+  opaque PreKeyWhisperMessage[...];
+  opaque mac[8];
+} TextSecure_PreKeyWhisperMessage;
+```
+
+The `TextSecure_PreKeyWhisperMessage` is what is transmitted by a client, and consists of three components:
+
+1. "version". A one byte version.  The high 4 bits represents the version of the protocol the message is formatted for, and the low 4 bits represent the highest version of the protocol the client knows how to speak.
+1. "PreKeyWhisperMessage". This is the protocol buffer structure (defined above) 
+
+message WhisperMessage {
+  optional bytes  ephemeralKey    = 1;
+  optional uint32 counter         = 2;
+  optional uint32 previousCounter = 3;
+  optional bytes  ciphertext      = 4;
+}
+
+
+message KeyExchangeMessage {
+  optional uint32 id           = 1;
+  optional bytes  baseKey      = 2;
+  optional bytes  ephemeralKey = 3;
+  optional bytes  identityKey  = 4;
+}
 ```
 
 * "version" is a 8 bit value that represents both the currently speaking as well as maximum supported version of the protocol a client supports.  The top 4 bits represent the version of the current message to follow, and the bottom 4 bits represent the maximum supported protocol version the sending client speaks.
