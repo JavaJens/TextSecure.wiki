@@ -2,6 +2,37 @@ The TextSecure encrypted messaging protocol is an end-to-end encrypted messaging
 
 # Message Formats
 
+## WhisperMessage
+
+```
+# Protocol Buffer
+message WhisperMessage {
+  optional bytes  ephemeralKey    = 1;
+  optional uint32 counter         = 2;
+  optional uint32 previousCounter = 3;
+  optional bytes  ciphertext      = 4;
+}
+
+struct {
+  opaque version[1];
+  opaque WhisperMessage[...];
+  opaque mac[8];
+} TextSecure_WhisperMessage;
+```
+
+The `WhisperMessage` protobuf consists of the following fields:
+
+1. "ephemeralKey". This is an ephemeral Curve25519 key for the message's current DH ratchet.  This corresponds to `DHR` in the [axolotl](https://github.com/trevp/axolotl/wiki) protocol description.
+1. "counter". This is a monotonically incrementing counter for each message transmitted under the same "ephemeralKey".  This corresponds to `N` in the [axolotl](https://github.com/trevp/axolotl/wiki) protocol description.
+1. "previousCounter". This is the max value of the counter that was transmitted under the sender's last "ephemeralKey." This corresponds to `PN` in the [axolotl](https://github.com/trevp/axolotl/wiki) protocol description.
+1. "ciphertext".  This is the ciphertext body of the message, encrypted with a message key derived according to axolotl using a 256bit AES cipher in CTR mode with the high 4 bytes of the counter corresponding to the "counter" value transmitted with this message.
+
+The `TextSecure_WhisperMessage` structure is what is transmitted by a client, and it consists of:
+
+1. "version". A one byte version identifier, with the high 4 bits representing the current version of the message and the low 4 bits representing the maximum protocol version the client knows how to speak.
+1. "WhisperMessage". A serialized `WhisperMessage` protocol buffer (above).
+1. "mac". An HMAC-SHA256 of both `version` and `WhisperMessage` concatenated, then truncated to 8 bytes.
+
 ## PreKeyWhisperMessage
 
 ```
@@ -10,74 +41,63 @@ message PreKeyWhisperMessage {
   optional uint32 preKeyId    = 1;
   optional bytes  baseKey     = 2;
   optional bytes  identityKey = 3;
-  optional bytes  message     = 4; // WhisperMessage
+  optional bytes  message     = 4;
 }
 
 struct {
   opaque version[1];
   opaque PreKeyWhisperMessage[...];
-  opaque mac[8];
 } TextSecure_PreKeyWhisperMessage;
 ```
 
-The `TextSecure_PreKeyWhisperMessage` is what is transmitted by a client, and consists of three components:
+The PreKeyWhisperMessage protobuf consists of the following fields:
 
-1. "version". A one byte version.  The high 4 bits represents the version of the protocol the message is formatted for, and the low 4 bits represent the highest version of the protocol the client knows how to speak.
-1. "PreKeyWhisperMessage". This is the protocol buffer structure (defined above) 
+1. "preKeyId". The ID of the client's prekey that was retrieved by the sender.
+1. "baseKey". The base Curve25519 key exchange ephemeral. This corresponds to `A0` in the [axolotl](https://github.com/trevp/axolotl/wiki) protocol description.
+1. "identityKey". The Curve25519 identity key of the sender.  This corresponds to `A` in the [axolotl](https://github.com/trevp/axolotl/wiki) protocol description.
+1. "message". This corresponds to a full serialized `TextSecure_WhisperMessage` that contains the actual encrypted message.
 
-message WhisperMessage {
-  optional bytes  ephemeralKey    = 1;
-  optional uint32 counter         = 2;
-  optional uint32 previousCounter = 3;
-  optional bytes  ciphertext      = 4;
-}
+The `TextSecure_PreKeyMessage` is what is transmitted by a client, and consists of the following fields:
+1. "version".  A one byte version identifier, with the high 4 bits representing the current version of the message and the low 4 bits representing the maximum protocol version the client knows how to speak.
+1. "PreKeyWhisperMessage". A serialized `PreKeyWhisperMessage` protocol buffer (above).
 
 
+## KeyExchangeMessage
+
+```
+# Protocol buffer
 message KeyExchangeMessage {
   optional uint32 id           = 1;
   optional bytes  baseKey      = 2;
   optional bytes  ephemeralKey = 3;
   optional bytes  identityKey  = 4;
 }
-```
 
-* "version" is a 8 bit value that represents both the currently speaking as well as maximum supported version of the protocol a client supports.  The top 4 bits represent the version of the current message to follow, and the bottom 4 bits represent the maximum supported protocol version the sending client speaks.
-* "key_id" is the key ID number.
-* "key" is an ECC key from the P-256 curve, encoded down to 33 bytes using point compression.
-
-## Key Exchange Message Format
-
-```
 struct {
-  TextSecure_Version version;
-  TextSecure_Key key;
-} TextSecure_KeyExchange;
+  opaque version[1];
+  opaque KeyExchangeMessage[...];
+} TextSecure_KeyExchangeMessage;
 ```
 
-## Data Message Format
+The KeyExchangeMessage protocol buffer consists of the following fields:
 
-```
-struct {
-  TextSecure_Version version;
-  opaque sender_key_id[3];
-  opaque recipient_key_id[3];
-  TextSecure_Key next_key;
-  opaque counter[3];
-  opaque encrypted_message[...];
-  opaque mac[10];
-} TextSecure_Message; 
-```
+1. "id". This is a multipart field.  The bottom 5 bits correspond to a "flags" bitmask, and the bits above the first five represent a sequence number.
+1. "baseKey". This is a Curve25519 ephemeral key corresponding to `A0` in the [axolotl](https://github.com/trevp/axolotl/wiki) protocol description.
+1. "ephemeralKey". This is a Curve25519 ephemeral key corresponding to `A1` in the [axolotl](https://github.com/trevp/axolotl/wiki) protocol description.
+1. "identityKey". This is a Curve25519 identity key corresponding to `A` in the [axolotl](https://github.com/trevp/axolotl/wiki) protocol description.
 
-* "sender_key_id" The ID of the sender's asymmetric key being used for this message.
-* "recipient_key_id" The ID of the recipient's asymmetric key being used for this message.
-* "next_key" An ID and key for the sender's next public key.
-* "counter" The top half of the counter to use for CTR mode encryption of this message. This value should increase and be unique for each (sender key ID, recipient key ID) tuple used.
-* "encrypted_message" The contents of the message, encrypted using AES-128 in CTR mode. The plaintext is always padded out with 0x00 bytes such that the total packet is an exact multiple of the maximum SMS size.
-* "mac" HMAC-SHA1 of all the previous fields, truncated to 10 bytes. Note that this is the encrypt-then-authenticate. 
+The `flags` bitmask in the `id` field contains the following masks:
+* `INITIATE_FLAG = 0x01`. This flag indicates that the key exchange message is an "initiate." The sequence number for this `id` should be randomly generated to be >=0 and <=65535.
+* `RESPONSE_FLAG = 0X02`. This flag indicates that the key exchange message is a response to an "initiate." The sequence number for this `id` should be set to the value of the sequence number in the received initiate `id`.
+* `SIMULTAENOUS_INITIATE_FLAG = 0x04`. This flag indicates that the sender is responding to an initiate, but already had an unresponded initiate outstanding, and that this might be a "simultaneous open" situation.  The `RESPONSE_FLAG` must always be set when this flag is set.
 
-## Transport Format
+The `TextSecure_KeyExchangeMessage` is what is transmitted by a client, and consists of the following fields:
+1. "version".  A one byte version identifier, with the high 4 bits representing the current version of the message and the low 4 bits representing the maximum protocol version the client knows how to speak.
+1. "KeyExchangeMessage". A serialized `KeyExchangeMessage` protocol buffer (above).
 
-It is not possible to rely on the multipart message facility provided by the SMS UDH in order to send long messages. It does not work on CDMA networks, so we have to provide for message chaining ourselves. Messages are fragmented using the following format:
+## SMS Transport Format
+
+When the data transport is not available and messages are transmitted via SMS, it is not possible to rely on the multipart message facility provided by the SMS UDH in order to send long messages. It does not work on CDMA networks, so we have to provide for message chaining ourselves. Messages are fragmented using the following format:
 
 ```
 struct {
@@ -92,9 +112,9 @@ struct {
 * "identifier" Everything following this field is appended to an identifier (the string "?TSK" for a key exchange message or the string "?TSM" for a data message) and hashed iteratively with SHA1 for 1000 iterations. The result is then truncated to 3 bytes.
 * "fragment_count" The top 4 bits represent the index of this fragment (0-based) and the bottom 4 bits represent the total number of fragments.
 * "multipart_message_id" This is a unique identifier to group message fragments together. It is only present if there is more than one message fragment in total.
-* "message" The TextSecure_Message, fragmented at the SMS size boundary.  In order to avoid wasting space in the first fragment, when the complete encrypted and MAC'd application-level message is handed down to the transport layer, the version number is stripped out of the TextSecure_Message and put on the front of each transport-level fragment piece. Once the fragments are re-assembled, the version number is put back on the front of the TextSecure_Message and passed along to the application-layer as a fully reconstructed message. 
+* "message" The `TextSecure_WhisperMessage`, fragmented at the SMS size boundary.  In order to avoid wasting space in the first fragment, when the complete encrypted and MAC'd application-level message is handed down to the transport layer, the version number is stripped out of the `TextSecure_WhisperMessage` and put on the front of each transport-level fragment piece. Once the fragments are re-assembled, the version number is put back on the front of the `TextSecure_WhisperMessage` and passed along to the application-layer as a fully reconstructed message. 
 
-The entire TextSecure_Fragment is Base64 encoded, without trailing padding.
+The entire `TextSecure_Fragment` is Base64 encoded, without trailing padding.
 
 ## Sending A Message
 
