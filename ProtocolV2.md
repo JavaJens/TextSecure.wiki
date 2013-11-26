@@ -58,6 +58,7 @@ The PreKeyWhisperMessage protobuf consists of the following fields:
 1. "message". This corresponds to a full serialized `TextSecure_WhisperMessage` that contains the actual encrypted message.
 
 The `TextSecure_PreKeyMessage` is what is transmitted by a client, and consists of the following fields:
+
 1. "version".  A one byte version identifier, with the high 4 bits representing the current version of the message and the low 4 bits representing the maximum protocol version the client knows how to speak.
 1. "PreKeyWhisperMessage". A serialized `PreKeyWhisperMessage` protocol buffer (above).
 
@@ -94,6 +95,38 @@ The `flags` bitmask in the `id` field contains the following masks:
 The `TextSecure_KeyExchangeMessage` is what is transmitted by a client, and consists of the following fields:
 1. "version".  A one byte version identifier, with the high 4 bits representing the current version of the message and the low 4 bits representing the maximum protocol version the client knows how to speak.
 1. "KeyExchangeMessage". A serialized `KeyExchangeMessage` protocol buffer (above).
+
+# Axolotl Implementation
+
+The TextSecure V2 protocol implements the Axolotl ratchet. This section specifies the implementation-specific details.
+
+## Defining Roles
+
+The Axolotl session initialization requires determining who is Alice and who is Bob.  TextSecure has two cases:
+
+1. In the PreKeyWhisperMessage case, where a client retrieves a PreKey for another client and sends a PreKeyWhisperMessage all at once, the sender of the message is Alice and the receiver of the message is Bob.
+1. In the KeyExchangeMessage case, both parties compare the base keys (`A0` and `B0`) they have exchanged.  The party with the smaller base key is Alice, the party with the larger base key is Bob.
+
+## Initial Root Key
+
+The initial root key is derived from 3DHE of the tuple of the client base keys and identity keys.  
+
+The 3DHE secrets are concatenated before being fed into a KDF.  The concatenation order is:
+
+```
+if (ourEphemeralKey < theirEphemeralKey) {
+  ECDHE(theirEphemeral, ourIdentity)
+  ECDHE(theirIdentity, ourEphemeral)
+  ECDHE(theirEphemeral, ourEphemeral)
+} else {
+  ECDHE(theirIdentity, ourEphemeral)
+  ECDHE(theirEphemeral, ourIdentity)
+  ECDHE(theirEphemeral, ourEphemeral)
+}
+
+The concatenated ECDHE shared secrets are then fed into [HKDF](http://tools.ietf.org/html/rfc5869) to derive a 32 byte root key (`RK`) and 32 byte chain key (`CK`).  HKDF is used with a `salt` of zero bytes and an `info` of the octet string "WhisperText".
+
+The first 32 bytes out of the HDKF are used for the root key (`RK`) and the second 32 bytes out are used for the chain key (`CK`).
 
 ## SMS Transport Format
 
