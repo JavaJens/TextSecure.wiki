@@ -123,10 +123,38 @@ if (ourEphemeralKey < theirEphemeralKey) {
   ECDHE(theirEphemeral, ourIdentity)
   ECDHE(theirEphemeral, ourEphemeral)
 }
+```
 
 The concatenated ECDHE shared secrets are then fed into [HKDF](http://tools.ietf.org/html/rfc5869) to derive a 32 byte root key (`RK`) and 32 byte chain key (`CK`).  HKDF is used with a `salt` of zero bytes and an `info` of the octet string "WhisperText".
 
 The first 32 bytes out of the HDKF are used for the root key (`RK`) and the second 32 bytes out are used for the chain key (`CK`).
+
+## Chain Key Derivation
+
+A chain key (`CK`) is used both to derive the next chain key as well as to derive the message key (`MK`) that corresponds to that chain key.
+
+To derive the message key:
+```
+message_key = HMAC-SHA256(chain_key, 0x01)
+```
+
+To derive the next chain key:
+
+```
+next_chain_key = HMAC-SHA256(chain_key, 0x02)
+```
+
+## Message Key Derivation
+
+A message key (`MK`) is fed into HKDF to derive a 32 byte cipher key and a 32 byte mac key.  The HDKF "input key material" is the message key (`MK`), the salt is all 0x0 bytes, and the `info` is the octet string "WhisperMessageKeys".
+
+## Root Key Derivation
+
+Each new remote ephemeral key received (`DHR`) triggers the generation of a new root key (`RK`) and new sender chain key (`CKs`).
+
+HKDF is used to produce a new root key and chain key.  The HKDF `input key material` is the ECDHE(theirEphemeral, ourEphemeral) shared secret, the HKDF `salt` is the current root key (`RK`), and the HKDF `info` is the octet string "WhisperRatchet".
+
+The first 32 bytes out of the HKDF are the new root key (`RK`) and the second 32 bytes out of the HKDF are the new sender chain key (`CKs`).
 
 ## SMS Transport Format
 
