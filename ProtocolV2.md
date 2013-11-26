@@ -63,7 +63,7 @@ The `TextSecure_PreKeyMessage` is what is transmitted by a client, and consists 
 1. "PreKeyWhisperMessage". A serialized `PreKeyWhisperMessage` protocol buffer (above).
 
 
-## KeyExchangeMessage
+## KeyExchangeMessage (SMS Transport Only)
 
 ```
 # Protocol buffer
