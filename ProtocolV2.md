@@ -114,7 +114,7 @@ The initial root key is derived from 3DHE of the tuple of the client base keys a
 The 3DHE secrets are concatenated before being fed into a KDF.  The concatenation order is:
 
 ```
-if (ourEphemeralKey < theirEphemeralKey) {
+if (alice) {
   ECDHE(theirEphemeral, ourIdentity)
   ECDHE(theirIdentity, ourEphemeral)
   ECDHE(theirEphemeral, ourEphemeral)
