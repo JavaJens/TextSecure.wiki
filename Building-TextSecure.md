@@ -8,7 +8,7 @@ Download the Android SDK and run the android SDK Manager executable (path/to/and
 * Extras/Android Support Repository
 * Extras/Android Support Library
 
-Make sure the system can find the Android SDK and JDK
+Make sure the system can find the Android SDK
 ```
 export ANDROID_HOME=/path/to/android-sdk/
 export ANDROID_SDK=$ANDROID_HOME
