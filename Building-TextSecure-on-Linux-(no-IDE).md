@@ -14,9 +14,13 @@ export ANDROID_HOME=/path/to/android-sdk/
 export ANDROID_SDK=$ANDROID_HOME
 ```
 
-If your machine is 64-bit
+If your machine is 64-bit:
 ```
 apt-get install ia32-libs
+```
+or on Ubuntu: 
+```
+apt-get install libgl1-mesa-glx:i386
 ```
 
 Install JDK and configure JAVA_HOME.
