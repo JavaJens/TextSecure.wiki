@@ -18,7 +18,7 @@ If your machine is 64-bit:
 ```
 apt-get install ia32-libs
 ```
-or on Ubuntu: 
+or on 64-bit Ubuntu: 
 ```
 apt-get install libgl1-mesa-glx:i386
 ```
