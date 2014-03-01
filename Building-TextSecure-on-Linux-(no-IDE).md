@@ -20,7 +20,7 @@ apt-get install ia32-libs
 ```
 or on 64-bit Ubuntu: 
 ```
-apt-get install libgl1-mesa-glx:i386
+apt-get install libgl1-mesa-dev libgl1-mesa-glx:i386
 ```
 
 Install JDK and configure JAVA_HOME.
