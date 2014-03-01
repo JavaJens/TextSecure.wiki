@@ -1,1 +1,1 @@
-see (#782)[https://github.com/WhisperSystems/TextSecure/issues/782] for TODO list and related issues.
+see [#782](https://github.com/WhisperSystems/TextSecure/issues/782) for TODO list and related issues.
