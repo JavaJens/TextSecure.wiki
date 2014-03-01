@@ -1,4 +1,4 @@
-The TextSecure encrypted messaging protocol is an end-to-end encrypted messaging protocol with deniability guarantees and message-level forward secrecy, similar to [OTR Messaging](http://en.wikipedia.org/wiki/Off-the-Record_Messaging).  Version 2 of the TextSecure messaging protocol uses the **no header keys variation** of the [axolotl ratchet](https://github.com/trevp/axolotl/wiki) and protobuf records.  This is a departure from Version 1 of the TextSecure messaging protocol, which used the OTR ratchet and custom binary structures.
+The TextSecure encrypted messaging protocol is an end-to-end encrypted messaging protocol with deniability guarantees and message-level forward secrecy, similar to [OTR Messaging](https://en.wikipedia.org/wiki/Off-the-Record_Messaging).  Version 2 of the TextSecure messaging protocol uses the **no header keys variation** of the [axolotl ratchet](https://github.com/trevp/axolotl/wiki) and protobuf records.  This is a departure from Version 1 of the TextSecure messaging protocol, which used the OTR ratchet and custom binary structures.
 
 # Message Formats
 
