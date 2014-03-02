@@ -1,4 +1,4 @@
-_The following information concentrates on compiling on LINUX machines. If you can and want to contribute information how to compile on other platforms: you are welcome to add such infos._
+_The following information concentrates on compiling on **LINUX** machines. If you can and want to contribute information how to compile on other platforms: you are welcome to add such infos._
 
 ### Prerequisites
 * "Android SDK manager"
