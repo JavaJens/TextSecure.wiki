@@ -4,7 +4,8 @@ _The following is not yet confirmed and approved content. Please help to improve
 ### Prerequisites
 
 * Android SDK manager
-* Ensure the 'Android Support Repository' is installed from the Android SDK manager
+* 'Android Support Repository' (need to be installed via the Android SDK manager)
+* JAVA Design Kit (JDK) compiler for example openjdk-devel (JRE alone is not enough)
 
 ### build TextSecure
 see https://github.com/WhisperSystems/TextSecure/blob/master/BUILDING.md .
@@ -32,7 +33,6 @@ cd /TextSecure
 # retry the build
 ./gradlew build
 
-
 # when you see "Could not find com.android.support:support-v" ...
 # ... you have also forgotten to install the support library
 # see http://developer.android.com/tools/support-library/setup.html for different methods to install 
@@ -40,5 +40,15 @@ cd /TextSecure
 
 # retry the build
 ./gradlew build
+
+# when you see "Cannot find System Java Compiler ...." ...
+# ... you have also forgotten to install an JAVA compiler (a Java Runtime Environment JRE is not enough)
+# then install openjdk-devel for your distribution
+
+# retry the build
+./gradlew build
+
+# If you see "BUILD SUCCESSFUL" then locate your apk in
+cd /work/TextSecure/build/apk
 
 ```
