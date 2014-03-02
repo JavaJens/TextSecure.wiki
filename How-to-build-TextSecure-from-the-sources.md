@@ -20,7 +20,7 @@ cd /TextSecure
 # if you see an error message
 #
 # "SDK location not found. Define location with sdk.dir in the local.properties file
-# or with an ANDROID_HOME envrionment variable" ...
+# or with an ANDROID_HOME environment variable" ...
 #
 # ... then download and unzip the Android "ADT Bundle" or "SDK Tools only"
 # from http://developer.android.com/sdk/index.html
@@ -28,6 +28,14 @@ cd /TextSecure
 # ... create a file /work/TextSecure/local.properties which points to the sdk subdirectory
 # which you unzipped in the previous step
 # sdk.dir=<path-to-your>/sdk
+
+# retry the build
+./gradlew build
+
+
+# when you see "Could not find com.android.support:support-v" ...
+# ... you have also forgotten to install the support library
+# see http://developer.android.com/tools/support-library/setup.html
 
 # retry the build
 ./gradlew build
