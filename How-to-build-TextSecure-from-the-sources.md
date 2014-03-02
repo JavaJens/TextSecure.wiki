@@ -3,7 +3,20 @@
 * "Android Support Repository" - this need to be installed via the Android SDK manager
 * "JAVA Design Kit (JDK)" compiler for example openjdk-devel - JRE alone is not enough
 
-### build TextSecure
+### build TextSecure (for experts who have all the prerequisites)
+```
+# assuming your working directory is /work
+cd /work
+git clone https://github.com/WhisperSystems/TextSecure.git TextSecure
+cd /TextSecure
+# execute Gradle
+./gradlew build
+# If you see "BUILD SUCCESSFUL" then fetch and install your apk
+/work/TextSecure/build/apk/TextSecure-debug-unaligned.apk
+```
+
+
+### build TextSecure (detailed, for newbies)
 ```
 # assuming the project working directory is /work
 cd /work
