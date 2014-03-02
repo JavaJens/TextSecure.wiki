@@ -35,7 +35,8 @@ cd /TextSecure
 
 # when you see "Could not find com.android.support:support-v" ...
 # ... you have also forgotten to install the support library
-# see http://developer.android.com/tools/support-library/setup.html for different methods to install that library, for example you can run "<path-to-your>/sdk/tools/android sdk"
+# see http://developer.android.com/tools/support-library/setup.html for different methods to install 
+# that library, for example you can run "<path-to-your>/sdk/tools/android sdk"
 
 # retry the build
 ./gradlew build
