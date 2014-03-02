@@ -1,18 +1,18 @@
-_The following is not yet confirmed and approved content. Please help to improve, if you feel competent._
-
-
 ### Prerequisites
-
-* Android SDK manager
-* 'Android Support Repository' (need to be installed via the Android SDK manager)
-* JAVA Design Kit (JDK) compiler for example openjdk-devel (JRE alone is not enough)
+* "Android SDK manager"
+* "Android Support Repository" - this need to be installed via the Android SDK manager
+* "JAVA Design Kit (JDK)" compiler for example openjdk-devel - JRE alone is not enough
 
 ### build TextSecure
-see https://github.com/WhisperSystems/TextSecure/blob/master/BUILDING.md .
-
 ```
+# assuming the project working directory is /work
 cd /work
 git clone https://github.com/WhisperSystems/TextSecure.git TextSecure
+
+# as a developer
+# you would clone using the git protocol and your username
+# git clone git@github.com:Username/TextSecure.git TextSecure
+
 cd /TextSecure
 
 # install Gradle (if is not installed yet) and then execute Gradle
@@ -48,7 +48,7 @@ cd /TextSecure
 # retry the build
 ./gradlew build
 
-# If you see "BUILD SUCCESSFUL" then locate your apk in
-cd /work/TextSecure/build/apk
-
+# If you see "BUILD SUCCESSFUL" then locate your apks as
+/work/TextSecure/build/apk/TextSecure-debug-unaligned.apk and
+/work/TextSecure/build/apk/TextSecure-release-unsigned.apk
 ```
