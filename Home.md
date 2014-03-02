@@ -1,4 +1,5 @@
 * [[Using TextSecure]]
+* [[How to build TextSecure from the sources]]
 * [[Protocol]]
 * [[ProtocolV2]]
 * [[FAQ]]
