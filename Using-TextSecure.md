@@ -32,3 +32,7 @@ All messages can be deleted when starting at the conversation list using four st
 2. In the bottom right, press the "Select All" icon
 3. In the bottom left, press the "Delete" icon
 4. Press the "Delete" button on the warning dialog box
+
+## Secure Contacts
+
+Other contacts who are able to receive encrypted TextSecure messages are shown in the "Select Contact" list with a green bar to the left of their name.
