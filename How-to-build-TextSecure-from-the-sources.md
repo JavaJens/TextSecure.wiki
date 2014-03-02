@@ -25,7 +25,8 @@ cd /TextSecure
 # ... then download and unzip the Android "ADT Bundle" or "SDK Tools only"
 # from http://developer.android.com/sdk/index.html
 #
-# ... create a file /work/TextSecure/local.properties which points to the sdk subdirectory which you unzipped in the previous step
+# ... create a file /work/TextSecure/local.properties which points to the sdk subdirectory
+# which you unzipped in the previous step
 # sdk.dir=<path-to-your>/sdk
 
 # retry the build
