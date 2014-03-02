@@ -4,7 +4,7 @@ The first time you run TextSecure, it will ask you to create a passphrase.  This
 
 ## Secure Storage
 
-All text messages are encrypted with your passphrase before being stored.  This encryption includes the bodies of the text messages themselves, but the destination information is **not** currently encrypted.
+All text messages are encrypted with your passphrase before being stored.  This encryption includes the bodies of the text messages themselves, but the destination information is currently **not** encrypted.
 
 ## Secure Messaging
 
