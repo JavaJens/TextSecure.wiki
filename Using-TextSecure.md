@@ -2,6 +2,8 @@
 
 The first time you run TextSecure, it will ask you to create a passphrase.  This passphrase will be used to encrypt all of TextSecure's secret information, including the keys used to encrypt your text messages.  The security of your messages depends on the strength of this passphrase, so make it good.  TextSecure can be configured to cache this passphrase in memory for as long as its running, or for a specific length of time, so you won't need to be constantly re-entering it in order to access or send messages.  This passphrase cannot be recovered if it is lost.
 
+Once TextSecure has been set up, you may wish to disable the default Messaging application.  This will prevent problems between the two applications, as well as ensure your SMS and MMS are encrypted upon receipt.  To do this, go to *Settings* > *Apps* > *All* > *Messaging* and click 'Disable'.  Reboot your phone to see this take affect.
+
 ## Secure Storage
 
 All text messages are encrypted with your passphrase before being stored.  This encryption includes the bodies of the text messages themselves, but the destination information is currently **not** encrypted.
