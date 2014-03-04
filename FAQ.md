@@ -3,7 +3,7 @@
 * If your contact **has TextSecure** and you have already **talked to him with TextSecure**, the message will be **encrypted**.
 * If they did have TextSecure, but **removed it**, your contact will get a **plaintext SMS**.
 
-If you want to make sure that your messages are encrypted, You should make shure that you see a little lock in the top bar and one attached to the send button.
+If you want to make sure that your messages are encrypted, You should make sure that you see a little lock in the top bar and one attached to the send button.
 
 
 ## Can I take a screenshot of the TextSecure app?
