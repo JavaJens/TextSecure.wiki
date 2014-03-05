@@ -10,7 +10,7 @@ _The following information concentrates on compiling on **LINUX** machines. If y
 # assuming your working directory is /work
 cd /work
 git clone https://github.com/WhisperSystems/TextSecure.git TextSecure
-cd /TextSecure
+cd TextSecure
 # execute Gradle
 ./gradlew build
 # If you see "BUILD SUCCESSFUL" then fetch and install your apk
@@ -28,7 +28,7 @@ git clone https://github.com/WhisperSystems/TextSecure.git TextSecure
 # you would clone using the git protocol and your username
 # git clone git@github.com:Username/TextSecure.git TextSecure
 
-cd /TextSecure
+cd TextSecure
 
 # install Gradle (if is not installed yet) and then execute Gradle
 ./gradlew build
