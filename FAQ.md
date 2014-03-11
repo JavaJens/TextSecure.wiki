@@ -1,4 +1,4 @@
-see also [General Questions](http://support.whispersystems.org/customer/portal/topics/629248-general-questions/articles) in our Support Center.
+_see also [General Questions](http://support.whispersystems.org/customer/portal/topics/629248-general-questions/articles) in our Support Center._
 
 When are my messages sent encrypted?
 * If your contact **doesn't have TextSecure**, the message is sent via **plaintext SMS**.
