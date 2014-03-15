@@ -12,4 +12,4 @@ See [this](http://support.whispersystems.org/customer/portal/articles/1476204-wh
 
 #### using your own server
 * see https://github.com/WhisperSystems/TextSecure-Server/issues/5
-The server code repository is [here](https://github.com/WhisperSystems/TextSecure-Server).
+* The server code repository is [here](https://github.com/WhisperSystems/TextSecure-Server).
