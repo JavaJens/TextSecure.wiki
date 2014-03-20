@@ -7,7 +7,7 @@ _The following information concentrates on compiling on **LINUX** machines. If y
 * "Android Support Repository" - this need to be installed via the Android SDK manager
 * "Java Development Kit (JDK)" compiler for example openjdk-devel - JRE alone is not enough
 
-### build TextSecure (for experts who have all the prerequisites)
+### Build TextSecure (for experts who have all the prerequisites)
 ```
 # assuming your working directory is /work
 cd /work
@@ -20,7 +20,7 @@ cd TextSecure
 ```
 
 
-### build TextSecure (detailed, for newbies)
+### Build TextSecure (detailed, for newbies)
 ```
 # assuming the project working directory is /work
 cd /work
@@ -69,3 +69,4 @@ cd TextSecure
 /work/TextSecure/build/apk/TextSecure-debug-unaligned.apk and
 /work/TextSecure/build/apk/TextSecure-release-unsigned.apk
 ```
+If you wish to install the release build, it needs to be signed: https://developer.android.com/tools/publishing/app-signing.html
