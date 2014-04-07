@@ -2,6 +2,8 @@
  * refactored and improved the contact selection
  * user interface for unencrypted fallback cases
  * new icons indicate whether secure or insecure, sms or push message will be sent
+ * fix for "bad encrypted message" errors
+ * several small bugfixes
 
 #### 2.0.5 (20140314)
  * More precise controls for specifying under what conditions SMS/MMS messages are used.
