@@ -7,8 +7,8 @@ When are my messages sent encrypted?
 
 If you want to make sure that your messages are encrypted, you should make sure that you see a little lock in the top bar and one attached to the send button.
 
-
 #### Can I take a screenshot of the TextSecure app?
-No, currently the activities are marked as "sensitive" to avoid having them recorded for the app-switcher (the thing that comes up when you hold down the "home" key). Some folks were wary that those images were being written to disk somewhere.
+Yes, but currently the activities are marked as "sensitive" by default to avoid having them recorded for the app-switcher (the thing that comes up when you hold down the "home" key). Some folks were wary that those images were being written to disk somewhere.
+Thus you have to activate it via the "Screen Security" option in the settings.
 
 Source: [@moxie0](https://github.com/moxie0) in issue [#121](https://github.com/WhisperSystems/TextSecure/issues/121)
