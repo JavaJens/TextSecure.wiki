@@ -1,4 +1,4 @@
-''checksums are indicated for those downloading from other sources e.g. http://apps.evozi.com/apk-downloader/?id=org.thoughtcrime.securesms''
+_checksums are indicated for those downloading from other sources e.g. http://apps.evozi.com/apk-downloader/?id=org.thoughtcrime.securesms _
 #### 2.0.6 (20140404)
 ```
 Filename org.thoughtcrime.securesms.apk
