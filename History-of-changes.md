@@ -1,4 +1,9 @@
 #### 2.0.6 (20140404)
+```
+Filename org.thoughtcrime.securesms.apk
+MD5  e6f22b00e58269426f2397a239eb8903
+SHA1 ed31f8c13b3eb7c91588d207ee3fd7eb922822c9
+```
  * refactored and improved the contact selection
  * user interface for unencrypted fallback cases
  * new icons indicate whether secure or insecure, sms or push message will be sent
