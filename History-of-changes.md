@@ -1,15 +1,24 @@
 _Checksums are indicated for those downloading from other sources e.g. http://apps.evozi.com/apk-downloader/?id=org.thoughtcrime.securesms_
+
+#### 2.0.7 (20140411)
+* Display sent date instead of received date in message timestamp.
+* Blacklist rotated SSL certificate as a heartbleed precaution.
+* Fix bug with group avatar occasionally disappearing.
+* Add new sharing UI.
+
 #### 2.0.6 (20140404)
 ```
 Filename org.thoughtcrime.securesms.apk
 MD5  e6f22b00e58269426f2397a239eb8903
 SHA1 ed31f8c13b3eb7c91588d207ee3fd7eb922822c9
 ```
- * refactored and improved the contact selection
- * user interface for unencrypted fallback cases
- * new icons indicate whether secure or insecure, sms or push message will be sent
- * fix for "bad encrypted message" errors
- * several small bugfixes
+ * Fixes to eliminate 'bad encrypted message' error.
+ * Improved contact selection dialog.
+ * The send icon displays type of message (push/sms) to be sent.
+ * Fix group avatar selection bug present on some devices.
+ * Smooth scrolling enhancements.
+ * User interface for unencrypted fallback cases
+ * Several small bugfixes
 
 #### 2.0.5 (20140314)
  * More precise controls for specifying under what conditions SMS/MMS messages are used.
