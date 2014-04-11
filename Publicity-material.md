@@ -1,0 +1,18 @@
+This is a collection of high quality articles in several languages from the press as well as blogs.
+It may be used in addition to the [Whisper Systems blog posts](https://whispersystems.org/blog/) to show people the TextSecure interface and functionality. If described, the technology as well as the encryption mechanisms should be presented correctly so they don't cause any confusion. If there are inaccuracies in an article, they should be pointed out in the description.
+If you find a good article in your language, please add it!
+
+# English
+* [A comparison of several "secure" messengers by Joshua Lund](https://missingm.co/2014/02/fighting-dishfire-the-state-of-mobile-cross-platform-encrypted-messaging)
+* [Motherboard: TextSecure Is the Easiest Encryption App To Use (So Far)](http://motherboard.vice.com/en_ca/blog/textsecure-is-the-easiest-encryption-app-to-use-so-far)
+* [Forbes: Edward Snowden Implores Tech Community To Build More Secure Products](http://www.forbes.com/sites/kashmirhill/2014/03/10/edward-snowden-implores-tech-community-to-build-more-secure-products/)
+
+# Spanish
+
+# French
+
+# German
+* [Kuketz Blog: TextSecure – Crypto-Held oder weiterer Blindgänger? Teil1](https://www.kuketz-blog.de/textsecure-crypto-held-oder-weiterer-blindgaenger-teil1/)
+* [Heise: Snowden lobt Moxie Marlinspike und Open WhisperSystems](http://www.heise.de/newsticker/meldung/Snowden-lobt-Moxie-Marlinspike-und-Open-WhisperSystems-2140053.html)
+* [Golem: Snowden empfiehlt Textsecure und Redphone](http://www.golem.de/news/verschluesselung-snowden-empfiehlt-textsecure-und-redphone-1403-105052.html)
+* [Zeit: Auf der Suche nach der perfekten Messaging-App](http://www.zeit.de/digital/mobil/2014-03/textsecure-hoccerxo-myenigma-cryptocat-vergleich)
