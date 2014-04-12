@@ -1,6 +1,7 @@
 _Checksums are indicated for those downloading from other sources e.g. http://apps.evozi.com/apk-downloader/?id=org.thoughtcrime.securesms_
 
 #### 2.0.7 (20140411)
+```SHA256 84e080bff08eabb8e7ea61aead758cccf3d0a4307d1ef7b4b448ef7e412ffe01```
 * Display sent date instead of received date in message timestamp.
 * Blacklist rotated SSL certificate as a heartbleed precaution.
 * Fix bug with group avatar occasionally disappearing.
