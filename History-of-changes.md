@@ -1,6 +1,6 @@
 _Checksums are indicated for those downloading from other sources e.g. http://apps.evozi.com/apk-downloader/?id=org.thoughtcrime.securesms_
 
-#### 2.0.7 (20140411)
+#### 2.0.8 (20140411)
 * Bug fix for problem with abnormal passphrase prompt
 
 #### 2.0.7 (20140411)
