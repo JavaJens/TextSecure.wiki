@@ -1,6 +1,9 @@
 _Checksums are indicated for those downloading from other sources e.g. http://apps.evozi.com/apk-downloader/?id=org.thoughtcrime.securesms_
 
 #### 2.0.7 (20140411)
+* Bug fix for problem with abnormal passphrase prompt
+
+#### 2.0.7 (20140411)
 * Display sent date instead of received date in message timestamp.
 * Blacklist rotated SSL certificate as a heartbleed precaution.
 * Fix bug with group avatar occasionally disappearing.
