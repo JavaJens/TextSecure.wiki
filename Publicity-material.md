@@ -18,3 +18,4 @@ If you find a good article in your language, please add it!
 * [Heise: Snowden lobt Moxie Marlinspike und Open WhisperSystems](http://www.heise.de/newsticker/meldung/Snowden-lobt-Moxie-Marlinspike-und-Open-WhisperSystems-2140053.html)
 * [Golem: Snowden empfiehlt Textsecure und Redphone](http://www.golem.de/news/verschluesselung-snowden-empfiehlt-textsecure-und-redphone-1403-105052.html)
 * [Zeit: Auf der Suche nach der perfekten Messaging-App](http://www.zeit.de/digital/mobil/2014-03/textsecure-hoccerxo-myenigma-cryptocat-vergleich)
+* Great article explaining different mobile encryption themes (behind paywall) [CT: Unter vier Augen](http://www.heise.de/artikel-archiv/ct/2014/08/172_Unter-vier-Augen)
