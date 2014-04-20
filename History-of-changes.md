@@ -3,10 +3,10 @@ _Checksums are indicated for those downloading from other sources e.g. http://ap
 #### 2.0.8 (20140411)
 * Bug fix for problem with abnormal passphrase prompt
 
-checksums (**not verified yet!**)
-
-gpg --print-md * org.thoughtcrime.securesms.apk
+**These checksums are not verified yet!**
 ```
+#gpg --print-md * org.thoughtcrime.securesms.apk
+
 org.thoughtcrime.securesms.apk:    MD5 = AD 5A 4F 68 AE A4 59 56  57 2F 93 15 91
                                          A9 16 FD
 org.thoughtcrime.securesms.apk:   SHA1 = 593C 56D1 C27A A2C5 2CCE  45DC EAFB
