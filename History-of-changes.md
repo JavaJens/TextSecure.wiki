@@ -3,6 +3,30 @@ _Checksums are indicated for those downloading from other sources e.g. http://ap
 #### 2.0.8 (20140411)
 * Bug fix for problem with abnormal passphrase prompt
 
+checksums (**not verified yet!**)
+
+gpg --print-md * org.thoughtcrime.securesms.apk
+```
+org.thoughtcrime.securesms.apk:    MD5 = AD 5A 4F 68 AE A4 59 56  57 2F 93 15 91
+                                         A9 16 FD
+org.thoughtcrime.securesms.apk:   SHA1 = 593C 56D1 C27A A2C5 2CCE  45DC EAFB
+                                         CCCC 34FC 29E1
+org.thoughtcrime.securesms.apk: RMD160 = 1346 7917 1262 28DB 689A  8CC6 4DBB
+                                         070B 80D2 078D
+org.thoughtcrime.securesms.apk: SHA224 = 1EAC3DDB F57577C1 9C9DD30B 785FCDD8
+                                         72107F9D C4546353 8A78579D
+org.thoughtcrime.securesms.apk: SHA256 = 72DC4098 60811997 052235B2 5E524E49
+                                         0FC2263C 95551545 F7494E7E D83903E3
+org.thoughtcrime.securesms.apk: SHA384 = 240539F3 88E94D52 F89DDE77 B0B3FCDE
+                                         6906C651 0C2D375E 33A3D3E6 3F3084AE
+                                         964DD786 52916AAC 44188ACE AAEC0405
+org.thoughtcrime.securesms.apk: SHA512 = 162B7BC2 8DB1B5EF 2E007981 7F6B1A9F
+                                         F0F27812 67F7E7C6 FA535595 DBA7A1DF
+                                         92763A33 4EA4B5B6 B426068E 5F9C5A51
+                                         BA50ED4B 377D61BD 4E6BFD06 98A044CD
+```
+
+
 #### 2.0.7 (20140411)
 * Display sent date instead of received date in message timestamp.
 * Blacklist rotated SSL certificate as a heartbleed precaution.
