@@ -78,7 +78,7 @@ cd TextSecure
 # If you see "BUILD SUCCESSFUL" then locate your apks as
 /work/TextSecure/build/apk/TextSecure-debug-unaligned.apk and
 /work/TextSecure/build/apk/TextSecure-release-unsigned.apk
-```
+
 # If you wish to install the release build, it needs to be signed: https://developer.android.com/tools/publishing/app-signing.html
 
 # A quick and dirty method is:
@@ -88,4 +88,4 @@ keytool -genkey -v -keystore example.keystore -alias SomeAlias -keyalg RSA -keys
 jarsigner -verbose -keystore example.keystore TextSecure-release-unsigned.apk SomeAlias
 
 #You can now use 'TextSecure-release-unsigned.apk' and/or rename it to what you like.
-
+```
