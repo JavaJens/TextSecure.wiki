@@ -65,8 +65,27 @@ cd TextSecure
 # retry the build
 ./gradlew build
 
+# when you see "Could not resolve all dependencies for configuration ':_debugCompile'.
+#   > Could not find com.android.support:support-v4:19.0.1."
+# ... you have the wrong Android SDK Build Tools installed.
+# see http://developer.android.com/tools/support-library/setup.html for different methods to install 
+# that library, for example you can run "<path-to-your>/sdk/tools/android sdk"
+# and add the version mentioned in the error message, here: 19.0.1
+
+# retry the build
+./gradlew build
+
 # If you see "BUILD SUCCESSFUL" then locate your apks as
 /work/TextSecure/build/apk/TextSecure-debug-unaligned.apk and
 /work/TextSecure/build/apk/TextSecure-release-unsigned.apk
 ```
-If you wish to install the release build, it needs to be signed: https://developer.android.com/tools/publishing/app-signing.html
+# If you wish to install the release build, it needs to be signed: https://developer.android.com/tools/publishing/app-signing.html
+
+# A quick and dirty method is:
+
+cd build/apk
+keytool -genkey -v -keystore example.keystore -alias SomeAlias -keyalg RSA -keysize 4096
+jarsigner -verbose -keystore example.keystore TextSecure-release-unsigned.apk SomeAlias
+
+#You can now use 'TextSecure-release-unsigned.apk' and/or rename it to what you like.
+
