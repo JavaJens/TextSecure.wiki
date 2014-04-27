@@ -17,6 +17,8 @@ cd TextSecure
 ./gradlew build
 # If you see "BUILD SUCCESSFUL" then fetch and install your apk
 /work/TextSecure/build/apk/TextSecure-debug-unaligned.apk
+# cleaning up
+./gradlew clean
 ```
 
 
@@ -87,5 +89,7 @@ cd build/apk
 keytool -genkey -v -keystore example.keystore -alias SomeAlias -keyalg RSA -keysize 4096
 jarsigner -verbose -keystore example.keystore TextSecure-release-unsigned.apk SomeAlias
 
-#You can now use 'TextSecure-release-unsigned.apk' and/or rename it to what you like.
+# You can now use 'TextSecure-release-unsigned.apk' and/or rename it to what you like.
+# cleaning up
+./gradlew clean
 ```
