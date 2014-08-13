@@ -78,8 +78,8 @@ cd TextSecure
 ./gradlew build
 
 # If you see "BUILD SUCCESSFUL" then locate your apks as
-/work/TextSecure/build/apk/TextSecure-debug-unaligned.apk and
-/work/TextSecure/build/apk/TextSecure-release-unsigned.apk
+/work/TextSecure/build/outputs/apk/TextSecure-debug-unaligned.apk and
+/work/TextSecure/build/outputs/apk/TextSecure-release-unsigned.apk
 
 # If you wish to install the release build, it needs to be signed: https://developer.android.com/tools/publishing/app-signing.html
 
