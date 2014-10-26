@@ -16,7 +16,7 @@ cd TextSecure
 # execute Gradle
 ./gradlew build
 # If you see "BUILD SUCCESSFUL" then fetch and install your apk
-/work/TextSecure/build/apk/TextSecure-debug-unaligned.apk
+/work/TextSecure/build/outputs/apk/TextSecure-debug-unaligned.apk
 # cleaning up
 ./gradlew clean
 ```
