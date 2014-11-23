@@ -5,7 +5,7 @@ _The following information concentrates on compiling on **LINUX** machines. If y
 ### Prerequisites
 * "Android SDK manager"
 * "Android Support Repository" - this need to be installed via the Android SDK manager
-* "Java Development Kit (JDK)" compiler for example openjdk-devel - JRE alone is not enough
+* "Java Development Kit (JDK)" compiler for example openjdk-devel - JRE alone is not enough, at least version 7 of Java is required.
 
 ### Build TextSecure (for experts who have all the prerequisites)
 ```
