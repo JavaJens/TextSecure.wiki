@@ -7,7 +7,7 @@ First, thank you many times over for taking the time to file a bug. For the repo
 >
 > App state: Push registered, incoming SMS disabled, outgoing SMS fully disabled
 >
-> Debug logs: http://hastebin.com/jigglemessages
+> Debug logs: http://gist.github.com/jigglemessages
 
 # Characteristics
 #### Device and app information
@@ -30,9 +30,9 @@ First, thank you many times over for taking the time to file a bug. For the repo
 * **Screenshots**
 
     ```bash
-    adb shell /system/bin/screencap -p /sdcard/screencap.png
+    adb shell /system/bin/screencap -p /sdcard/screencap.png && adb pull /sdcard/screencap.png
     ```
-    then pull it from the device.
+
 * **Video capture (only for Android 4.4 and up)**
 
     ```bash
