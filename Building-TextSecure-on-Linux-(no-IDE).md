@@ -31,7 +31,7 @@ export JAVA_HOME=/usr/lib/jvm/java-6-openjdk-amd64/
 
 Finally
 ```
-git clone git@github.com:WhisperSystems/TextSecure.git
+git clone https://github.com/WhisperSystems/TextSecure.git
 cd TextSecure
 ./gradlew build
 ```
