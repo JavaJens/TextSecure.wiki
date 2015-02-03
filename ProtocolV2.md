@@ -57,7 +57,7 @@ The PreKeyWhisperMessage protobuf consists of the following fields:
 1. "identityKey". The Curve25519 identity key of the sender.  This corresponds to `A` in the [axolotl](https://github.com/trevp/axolotl/wiki) protocol description.
 1. "message". This corresponds to a full serialized `TextSecure_WhisperMessage` that contains the actual encrypted message.
 
-The `TextSecure_PreKeyMessage` is what is transmitted by a client, and consists of the following fields:
+The `TextSecure_PreKeyWhisperMessage` is what is transmitted by a client, and consists of the following fields:
 
 1. "version".  A one byte version identifier, with the high 4 bits representing the current version of the message and the low 4 bits representing the maximum protocol version the client knows how to speak.
 1. "PreKeyWhisperMessage". A serialized `PreKeyWhisperMessage` protocol buffer (above).
