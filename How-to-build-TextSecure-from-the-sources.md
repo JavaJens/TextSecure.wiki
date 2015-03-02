@@ -85,7 +85,7 @@ cd TextSecure
 
 # A quick and dirty method is:
 
-cd build/apk
+cd build/outputs/apk
 keytool -genkey -v -keystore example.keystore -alias SomeAlias -keyalg RSA -keysize 4096
 jarsigner -verbose -keystore example.keystore TextSecure-release-unsigned.apk SomeAlias
 
