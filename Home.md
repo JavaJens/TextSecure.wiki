@@ -10,3 +10,5 @@ Community contributed material:
 * [[Publicity material]]
 * [[How to build TextSecure from the sources]] - for newbies and experts
 * [[Translation workflow]] - how message keys and translations are handled
+
+Looking for SMS encryption and private conversations? After 2.7.x SMS encryption was removed due to https://whispersystems.org/blog/goodbye-encrypted-sms/ to current fork that is still actively developed is located at https://github.com/SMSSecure/SMSSecure
