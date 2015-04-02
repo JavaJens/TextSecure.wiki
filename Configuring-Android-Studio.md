@@ -8,6 +8,6 @@ We are now using gradle for our builds, so this should now be as simple as impor
 4. In Android Studio, close any currently open projects. You should see the **Welcome to Android Studio** window. 
 5. Click **Import Project**
 6. Locate the TextSecure project you cloned, expand it, select the **build.gradle** file and click **OK**.
-7. In the following dialog, **Gradle home** locate the path for **grandle** and click **OK**.
+7. In the following dialog, **Gradle home** locate the path for **gradle** and click **OK**.
 
 You should now have a cleanly building TextSecure project in Android Studio! Make sure to check out the [RedPhone Style Guidelines](https://github.com/WhisperSystems/RedPhone/wiki/Code-style-Guidelines) before getting started.
