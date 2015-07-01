@@ -127,7 +127,7 @@ if (alice) {
 
 The concatenated ECDHE shared secrets are then fed into [HKDF](http://tools.ietf.org/html/rfc5869) to derive a 32 byte root key (`RK`) and 32 byte chain key (`CK`).  HKDF is used with a `salt` of zero bytes and an `info` of the octet string "WhisperText".
 
-The first 32 bytes out of the HDKF are used for the root key (`RK`) and the second 32 bytes out are used for the chain key (`CK`).
+The first 32 bytes out of the HKDF are used for the root key (`RK`) and the second 32 bytes out are used for the chain key (`CK`).
 
 ## Chain Key Derivation
 
@@ -146,7 +146,7 @@ next_chain_key = HMAC-SHA256(chain_key, 0x02)
 
 ## Message Key Derivation
 
-A message key (`MK`) is fed into HKDF to derive a 32 byte cipher key and a 32 byte mac key.  The HDKF "input key material" is the message key (`MK`), the salt is all 0x0 bytes, and the `info` is the octet string "WhisperMessageKeys".
+A message key (`MK`) is fed into HKDF to derive a 32 byte cipher key and a 32 byte mac key.  The HKDF "input key material" is the message key (`MK`), the salt is all 0x0 bytes, and the `info` is the octet string "WhisperMessageKeys".
 
 ## Root Key Derivation
 
