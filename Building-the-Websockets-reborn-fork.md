@@ -21,5 +21,6 @@ Building Websockets Reborn
     ./gradlew tasks installArchives
 
 4) Run android studio and open textsecure as a project, then go to build -> Generate Signed APK... You will have to make a keystore (as long as your doing this just for yourself, go ahead and fill it with whatever info). You'll probably want "Production" and "WS" for your build options.
+(If you don't want to have to install android-studio, you'll want to do something like ``./gradlew assembleStagingWebsockets`` and you may have to use java from the command line to sign the apk separately)
 
 5) sideload onto your phone and enjoy :)
