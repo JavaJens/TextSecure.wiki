@@ -30,7 +30,7 @@ You will need to copy and paste the sha256 from the aar file over the line that 
 ```gradle
 'org.whispersystems:textsecure-android:28d3cb7ee8ac8437f148b9b4f689546d1393287798f0f09acbe21716c8aee8d0'
 ```
-5) Run android studio and open textsecure as a project, then go to build -> Generate Signed APK... You will have to make a keystore (as long as your doing this just for yourself, go ahead and fill it with whatever info). You'll probably want "Production" and "WS" for your build options.
+5) Run android studio and open textsecure as a project, then go to build -> Generate Signed APK... You will have to make a keystore (as long as your doing this just for yourself, go ahead and fill it with whatever info). You'll probably want "Production" and "WS" (Websocket) for your build options.
 (If you don't want to have to install android-studio, you'll want to do something like ``./gradlew assembleStagingWebsockets`` and you may have to use java from the command line to sign the apk separately)
 
 6) sideload onto your phone and enjoy :)
