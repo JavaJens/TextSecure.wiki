@@ -22,8 +22,8 @@ git checkout fix/maven_local
 ```
 4) Update the gradle-witness sha256 checksum for the new version of libtextsecure-java that you just built, so that dependency verification works:
 ```bash
-cd ~/.m2/repository/org/whispersystems/textsecure-android/2.6.2
-cat textsecure-android-2.6.2.aar | sha256sum
+cd ~/.m2/repository/org/whispersystems/textsecure-android/2.8.1
+sha256sum textsecure-android-2.8.1.aar
 $EDITOR TextSecure/build.gradle 
 ```
 You will need to copy and paste the sha256 from the aar file over the line that looks like:
