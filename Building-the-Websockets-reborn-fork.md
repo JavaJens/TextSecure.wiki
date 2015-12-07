@@ -22,15 +22,22 @@ git checkout fix/maven_local
 ```
 4) Update the gradle-witness sha256 checksum for the new version of libtextsecure-java that you just built, so that dependency verification works:
 ```bash
-cd ~/.m2/repository/org/whispersystems/textsecure-android/2.8.1
-sha256sum textsecure-android-2.8.1.aar
-$EDITOR TextSecure/build.gradle 
+cd ~/.m2/repository/org/whispersystems/textsecure-android/2.8.2
+sha256sum textsecure-android-2.8.2.aar
+$EDITOR TextSecure/build.gradle
 ```
 You will need to copy and paste the sha256 from the aar file over the line that looks like:
 ```gradle
-'org.whispersystems:textsecure-android:28d3cb7ee8ac8437f148b9b4f689546d1393287798f0f09acbe21716c8aee8d0'
+'org.whispersystems:textsecure-android:aec5fc59952d9f5482491091091687816f46be1144342a0244f48fd55d6ab393'
 ```
-5) Run android studio and open textsecure as a project, then go to build -> Generate Signed APK... You will have to make a keystore (as long as your doing this just for yourself, go ahead and fill it with whatever info). You'll probably want "Production" and "WS" (Websocket) for your build options.
+
+Do the same procedure for textsecure-java-2.8.2.jar.
+
+5) Run android studio and open textsecure as a project, then go to build -> Generate Signed APK... You will have to make a keystore (as long as your doing this just for yourself, go ahead and fill it with whatever info). You need to give flavor "prod" and build type "websockets" in the next dialogue.
+
 (If you don't want to have to install android-studio, you'll want to do something like ``./gradlew assembleStagingWebsockets`` and you may have to use java from the command line to sign the apk separately)
 
-6) sideload onto your phone and enjoy :)
+6) Uninstall any previous unsuccessful build of TextSecure/Signal first.
+
+7) Install TextSecure-prod-websockets.apk onto your phone and enjoy. :)
+You can use ``adb install ...`` or ``adb push ...`` (+ manually install it on device) for that. 
